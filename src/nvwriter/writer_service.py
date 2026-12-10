@@ -16,6 +16,7 @@ from nvwriter.nvwriter_globals import prefs
 from nvwriter.scrollbar_styles import make_scrollbar_style
 from nvwriter.writer_locale import _
 from nvwriter.writer_view import WriterView
+import tkinter as tk
 
 
 class WriterService(SubController):
@@ -113,7 +114,15 @@ class WriterService(SubController):
             )
             return
 
-        self.writer = WriterView(self._mdl, self._ui, self._ctrl)
+        writerWindow = tk.Toplevel(None)
+        writerWindow.grab_set()
+        writerWindow.attributes('-fullscreen', True)
+        self.writer = WriterView(
+            writerWindow,
+            self._mdl,
+            self._ui,
+            self._ctrl,
+        )
 
     def _active_documents(self):
         docTypes = {
