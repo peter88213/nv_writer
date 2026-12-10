@@ -30,27 +30,26 @@ from nvwriter.platform.platform_settings import PLATFORM
 from nvwriter.section_content_validator import SectionContentValidator
 from nvwriter.status_bar import StatusBar
 from nvwriter.writer_locale import _
-import tkinter as tk
 
 
-class WriterView(tk.Toplevel):
+class WriterView():
 
     HELP_PAGE = 'nv_writer/operation.html'
 
     def __init__(
         self,
+        master,
         model,
         view,
         controller,
     ):
+        self._root = master
         self._mdl = model
         self._ui = view
         self._ctrl = controller
         self._focus_app_window(False)
 
-        tk.Toplevel.__init__(self, bg=prefs['color_ambient'])
-        self.grab_set()
-        self.focus()
+        self._root.config(bg=prefs['color_ambient'])
 
         self._section = None
         self._scId = None
@@ -58,8 +57,7 @@ class WriterView(tk.Toplevel):
         self._initialWc = 0
         self._actualWordCount = None
 
-        self.attributes('-fullscreen', True)
-        check_editor_settings(self)
+        check_editor_settings(self._root)
 
         #--- Calculate the font sizes for various scales.
 
@@ -85,12 +83,14 @@ class WriterView(tk.Toplevel):
         height, width = RESOLUTIONS[resolutionIndex]
         scale = height / DEFAULT_HEIGHT
         self._editorWindow = ttk.Frame(
-            self,
+            self._root,
             height=height,
             width=width,
         )
         self._editorWindow.pack(expand=True,)
         self._editorWindow.pack_propagate(0)
+        self._editorWindow.focus()
+
         paddingX = round(int(prefs['padding_x']) * scale)
         fontSize = self._fontSizes[resolutionIndex]
 
@@ -195,9 +195,9 @@ class WriterView(tk.Toplevel):
             ('<<save>>', self._save_project),
         )
         for sequence, callback in eventBindings:
-            self.bind(sequence, callback)
+            self._root.bind(sequence, callback)
 
-        self.protocol("WM_DELETE_WINDOW", self.on_quit)
+        self._root.protocol("WM_DELETE_WINDOW", self.on_quit)
 
         #--- Configure the editor.
         self._set_wc_mode()
@@ -262,7 +262,7 @@ class WriterView(tk.Toplevel):
             prjConfig.write(f)
 
         self._focus_app_window(True)
-        self.destroy()
+        self._root.destroy()
 
     def _apply_changes(self, event=None):
         # Transfer the editor content to the project, if modified.
@@ -435,7 +435,7 @@ class WriterView(tk.Toplevel):
         if resolutionIndex < len(RESOLUTIONS) - 1:
             resolutionIndex += 1
             prefs['resolution_index'] = resolutionIndex
-            if check_editor_settings(self):
+            if check_editor_settings(self._root):
                 self._reconfigure_screen()
 
     def _is_editable(self, scId):
@@ -550,11 +550,11 @@ class WriterView(tk.Toplevel):
 
     def _set_wc_mode(self):
         if prefs['live_wordcount']:
-            self.bind('<KeyRelease>', self._show_wordcount)
-            self.unbind('<space>')
+            self._root.bind('<KeyRelease>', self._show_wordcount)
+            self._root.unbind('<space>')
         else:
-            self.unbind('<KeyRelease>')
-            self.bind('<space>', self._freeze_wordcount)
+            self._root.unbind('<KeyRelease>')
+            self._root.bind('<space>', self._freeze_wordcount)
 
     def _show_help_screen(self, event=None):
         if self._sectionEditor.winfo_manager():
