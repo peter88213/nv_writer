@@ -4,12 +4,26 @@
 
 ## Changelog
 
+### Version 5.11.0
+
+- Changed the keyboard shortcut for toggling the case 
+  from `Ctrl`-`Shift`-`S` to `Ctrl`-`Shift`-`Z`.
+  This is because `Ctrl`-`Shift`-`S` is commonly used for
+  the *Save as...* command, and the distraction-free editor
+  should be reusable with stand-alone applications.
+
+API: 5.63
+
+Based on novelibre 5.69.0
+
+
 ### Version 5.10.0
 
 - Format shortcuts `Ctrl`-`I` and `Ctrl`-`B` toggling the formatting.
 - Editor text import removing empty format elements.
 
 API: 5.63
+
 Based on novelibre 5.68.0
 
 
@@ -18,6 +32,7 @@ Based on novelibre 5.68.0
 - Resetting the message at the footer bar when starting the editor.
 
 API: 5.63
+
 Based on novelibre 5.67.4
 
 
@@ -26,6 +41,7 @@ Based on novelibre 5.67.4
 Rebuilt the plugin based on the official novelibre release.
 
 API: 5.63
+
 Based on novelibre 5.66.9
 
 
@@ -37,6 +53,7 @@ Extended the options dialog (#1)
 - A slider for the paragraph spacing (up to one line).
 
 API: 5.63
+
 Based on novelibre 5.67.3
 
 
@@ -45,6 +62,7 @@ Based on novelibre 5.67.3
 - Improved "default font" handling.
 
 API: 5.63
+
 Based on novelibre 5.66.8
 
 
@@ -53,6 +71,7 @@ Based on novelibre 5.66.8
 - Refactored the code for better maintainability.
 
 API: 5.63
+
 Based on novelibre 5.66.7
 
 
@@ -63,6 +82,7 @@ Based on novelibre 5.66.7
    - Storing the username in the INI file.
 
 API: 5.63
+
 Based on novelibre 5.65.1
 
 
@@ -71,6 +91,7 @@ Based on novelibre 5.65.1
 - Updated the options dialog layout.
 
 API: 5.63
+
 Based on novelibre 5.65.1
 
 
@@ -80,6 +101,7 @@ Based on novelibre 5.65.1
 - Refactored the code.
 
 API: 5.63
+
 Based on novelibre 5.65.1
 
 
@@ -89,6 +111,7 @@ Based on novelibre 5.65.1
 - Refactored the code
 
 API: 5.63
+
 Based on novelibre 5.63.2
 
 
@@ -98,6 +121,7 @@ Based on novelibre 5.63.2
   because `Alt`-`F1` wouldn't work with the Cinnamon desktop.
 
 API: 5.55
+
 Based on novelibre 5.62.2
 
 
@@ -109,6 +133,7 @@ Based on novelibre 5.62.2
   in fullscreen mode.
 
 API: 5.55
+
 Based on novelibre 5.62.2
 
 
@@ -117,6 +142,7 @@ Based on novelibre 5.62.2
 - Renamed the spacing parameters to ensure they take effect after the update. 
 
 API: 5.55
+
 Based on novelibre 5.59.0
 
 
@@ -125,6 +151,7 @@ Based on novelibre 5.59.0
 - Added an extra EditorBox setting for a better look under Linux. 
 
 API: 5.55
+
 Based on novelibre 5.59.0
 
 
@@ -133,6 +160,7 @@ Based on novelibre 5.59.0
 - The line length can be set in the Options dialog.
 
 API: 5.55
+
 Based on novelibre 5.59.0
 
 
@@ -146,6 +174,7 @@ Based on novelibre 5.59.0
 - Changed the ambient color to black.
 
 API: 5.55
+
 Based on novelibre 5.59.0
 
 
@@ -156,6 +185,7 @@ Based on novelibre 5.59.0
 - Changed the offset of the settings dialog.
 
 API: 5.55
+
 Based on novelibre 5.59.0
 
 
@@ -164,6 +194,7 @@ Based on novelibre 5.59.0
 - Improved the status bar by changing the "shorten" method.
 
 API: 5.55
+
 Based on novelibre 5.55.16
 
 
@@ -173,6 +204,7 @@ Based on novelibre 5.55.16
 - Fixed unit test module.
 
 API: 5.55
+
 Based on novelibre 5.55.14
 
 
@@ -181,6 +213,7 @@ Based on novelibre 5.55.14
 - Minor refactoring.
 
 API: 5.55
+
 Based on novelibre 5.55.14
 
 
@@ -190,6 +223,7 @@ Based on novelibre 5.55.14
 - DTD version upgrade. 
    
 API: 5.55
+
 Based on novelibre 5.55.4
 
 
@@ -199,6 +233,7 @@ Based on novelibre 5.55.4
    is toggled quickly via F11. 
    
 API: 5.53
+
 Based on novelibre 5.54.4
 
 
@@ -207,6 +242,7 @@ Based on novelibre 5.54.4
 -  Changed the `Capitalize` feature, capitalizing every word in the selection. 
    
 API: 5.53
+
 Based on novelibre 5.53.5
 
 
@@ -223,6 +259,7 @@ Based on novelibre 5.53.5
    - tOGGLE cASE
    
 API: 5.53
+
 Based on novelibre 5.53.5
 
 
@@ -231,6 +268,7 @@ Based on novelibre 5.53.5
 - Restoring the previous session's help level.
 
 API: 5.53
+
 Based on novelibre 5.53.4
 
 
@@ -239,6 +277,7 @@ Based on novelibre 5.53.4
 - Improved the help screen layout.
 
 API: 5.53
+
 Based on novelibre 5.53.4
 
 
@@ -250,6 +289,7 @@ Based on novelibre 5.53.4
 - Refactored the code for better maintainability.
 
 API: 5.53
+
 Based on novelibre 5.53.4
 
 
@@ -258,6 +298,7 @@ Based on novelibre 5.53.4
 - Changed the color of the "Notes" marker in the "Star3" color set. 
 
 API: 5.53
+
 Based on novelibre 5.53.4
 
 
@@ -266,6 +307,7 @@ Based on novelibre 5.53.4
 - Highlighting the "Notes" marker in the high-contrast color sets. 
 
 API: 5.53
+
 Based on novelibre 5.53.3
 
 
@@ -276,6 +318,7 @@ Based on novelibre 5.53.3
 - Refactored the color mode setting.
 
 API: 5.53
+
 Based on novelibre 5.53.0
 
 
@@ -285,6 +328,7 @@ Based on novelibre 5.53.0
 - Revised the color settings.
 
 API: 5.53
+
 Based on novelibre 5.53.0
 
 
@@ -295,6 +339,7 @@ Based on novelibre 5.53.0
 - Removed `Alt`-`F4` from the Linux key bindings.
 
 API: 5.53
+
 Based on novelibre 5.53.0
 
 
@@ -303,6 +348,7 @@ Based on novelibre 5.53.0
 - Updated error handling.
 
 API: 5.53
+
 Based on novelibre 5.53.0
 
 
@@ -312,6 +358,7 @@ Based on novelibre 5.53.0
 - Saving the edited section as plain text file in case of an error.
 
 API: 5.53
+
 Based on novelibre 5.53.0
 
 
@@ -321,6 +368,7 @@ Based on novelibre 5.53.0
 - Indicating outdated word count on the status bar.
 
 API: 5.53
+
 Based on novelibre 5.53.0
 
 
@@ -329,6 +377,7 @@ Based on novelibre 5.53.0
 - Added a toolbar button.
 
 API: 5.53
+
 Based on novelibre 5.53.0
 
 
@@ -337,6 +386,7 @@ Based on novelibre 5.53.0
 - Translating the "Saved" marker in the status bar.
 
 API: 5.53
+
 Based on novelibre 5.53.0 
 
 
@@ -349,6 +399,7 @@ Based on novelibre 5.53.0
 - Refactored the code for better maintainability.
 
 API: 5.53
+
 Based on novelibre 5.53.0 
 
 
@@ -360,6 +411,7 @@ Based on novelibre 5.53.0
 - Help is redirected to the main novelibre user manual, including the German pages. 
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -379,6 +431,7 @@ Based on novelibre 5.52.1
 - Added numpad key bindings for Linux.
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -387,6 +440,7 @@ Based on novelibre 5.52.1
 - No longer minimizing the novelibre main window under Linux (#7).
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -395,6 +449,7 @@ Based on novelibre 5.52.1
 - Improved operation under Linux by focusing the editor after loading a section. 
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -405,6 +460,7 @@ Based on novelibre 5.52.1
 - Do not start the editor if the project has no sections. 
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -413,6 +469,7 @@ Based on novelibre 5.52.1
 - Fixed a bug where the options dialog cannot be opened due to missing icons.
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -422,6 +479,7 @@ Based on novelibre 5.52.1
 - Revised and renamed the color sets.
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -430,6 +488,7 @@ Based on novelibre 5.52.1
 - Adjusted the "Turquoise" theme to match the original EGA color.
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -438,6 +497,7 @@ Based on novelibre 5.52.1
 - Adjusted the "Amber" theme to match the original phosphor color.
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -446,6 +506,7 @@ Based on novelibre 5.52.1
 - Making sure that the current font settings are applied.
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -462,6 +523,7 @@ Based on novelibre 5.52.1
 - `Ctrl`-`L` splits the section at the cursor position.
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -481,6 +543,7 @@ Based on novelibre 5.52.1
 switcher.
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -489,6 +552,7 @@ Based on novelibre 5.52.1
 - Changed "Blue" color set's foreground color.
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -498,6 +562,7 @@ Based on novelibre 5.52.1
 - Changed "Blue" color set's foreground color.
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -507,6 +572,7 @@ Based on novelibre 5.52.1
 - Updated colors for the "Blue" and "White" modes.
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -521,6 +587,7 @@ Based on novelibre 5.52.1
 - Applying the default configuration, if the ini file is outdated.
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -530,6 +597,7 @@ Based on novelibre 5.52.1
 - Refactored the parsers.
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -539,6 +607,7 @@ Based on novelibre 5.52.1
 - Handling paragraphs with attributes starting with a comment.
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -552,6 +621,7 @@ Aborting the distraction-free mode if a section cannot be processed properly.
 - Fix handling of paragraphs with attributes starting with a comment.
 
 API: 5.52
+
 Based on novelibre 5.52.1
 
 
@@ -564,6 +634,7 @@ Almost finished with fixing #5.
 - Fix handling of headings or paragraphs with attributes starting with a comment.
 
 API: 5.52
+
 Based on novelibre 5.52.0
 
 
@@ -579,6 +650,7 @@ Based on novelibre 5.52.0
 - Disabled the formatting shortcuts (emphasis, strong emphasis, plain).
 
 API: 5.52
+
 Based on novelibre 5.52.0
 
 ### Version 0.10.0 (Experimental Beta release)
@@ -586,6 +658,7 @@ Based on novelibre 5.52.0
 - Preserving footnotes and endnotes.
 
 API: 5.52
+
 Based on novelibre 5.52.0
 
 ### Version 0.9.2 (Experimental Alpha release)
@@ -598,6 +671,7 @@ Based on novelibre 5.52.0
 - Support footnotes and endnotes.
 
 API: 5.52
+
 Based on novelibre 5.52.0
 
 ### Version 0.9.1 (Experimental Alpha release)
@@ -611,6 +685,7 @@ Based on novelibre 5.52.0
 - Support footnotes and endnotes.
 
 API: 5.52
+
 Based on novelibre 5.52.0
 
 
@@ -623,6 +698,7 @@ Based on novelibre 5.52.0
 - Support footnotes and endnotes.
 
 API: 5.52
+
 Based on novelibre 5.52.0
 
 
@@ -636,6 +712,7 @@ Based on novelibre 5.52.0
 - Support footnotes and endnotes.
 
 API: 5.52
+
 Based on novelibre 5.52.0
 
 
@@ -651,6 +728,7 @@ Based on novelibre 5.52.0
 - Support footnotes and endnotes.
 
 API: 5.52
+
 Based on novelibre 5.52.0
 
 
@@ -667,6 +745,7 @@ Based on novelibre 5.52.0
 - Support footnotes and endnotes.
 
 API: 5.52
+
 Based on novelibre 5.52.0
 
 
@@ -678,4 +757,5 @@ Based on novelibre 5.52.0
 - Support footnotes and endnotes.
 
 API: 5.52
+
 Based on novelibre 5.52.0
