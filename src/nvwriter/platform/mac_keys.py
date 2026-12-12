@@ -27,6 +27,6 @@ class MacKeys(GenericKeys):
     SAVE = ('<Command-s>', 'Cmd-S')
     SPLIT_SECTION = ('<Command-l>', 'Cmd-L')
     START_EDITOR = ('<Command-w>', 'Cmd-W')
-    TOGGLE_CASE = ('<Control-S>', f'Cmd-{_("Shift")}-S')
+    TOGGLE_CASE = ('<Command-Z>', 'Cmd-{_("Shift")}-Z')
     UPPER_CASE = ('<Command-X>', f'Cmd-{_("Shift")}-X')
 
