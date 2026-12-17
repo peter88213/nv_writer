@@ -107,9 +107,9 @@ class StatusBar(tk.Frame):
             text=(f'{book} | {chapter} | {section}')
         )
 
-    def set_cloned(self):
+    def set_status_cloned(self):
         self._modificationIndicator.configure(text=f"[{_('Cloned')}]")
-        self._lockModificationIndicator = True
+        self._lockModificationIndicator = False
 
     def set_font(self, fontSize):
         size = int(fontSize * 0.8)
@@ -118,14 +118,14 @@ class StatusBar(tk.Frame):
         self._modificationIndicator.configure(font=font)
         self._wordCount.configure(font=font)
 
-    def set_modified(self, isModified):
+    def set_status_modified(self, isModified):
         if isModified:
             self._modificationIndicator.configure(text=f"[{_('Modified')}]")
             self._lockModificationIndicator = False
         elif not self._lockModificationIndicator:
             self._modificationIndicator.configure(text='')
 
-    def set_saved(self):
+    def set_status_saved(self):
         self._modificationIndicator.configure(text=f"[{_('Saved')}]")
         self._lockModificationIndicator = True
 

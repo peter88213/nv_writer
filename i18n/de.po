@@ -3,9 +3,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: 5.11.0\n"
+"Project-Id-Version: 5.12.0\n"
 "POT-Creation-Date: 2025-09-22 18:04:56\n"
-"PO-Revision-Date: 2026-12-12 21:44:12\n"
+"PO-Revision-Date: 2026-12-17 22:39:46\n"
 "Last-Translator: Peter Triesberger\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -48,6 +48,9 @@ msgstr "Zeichen pro Zeile"
 
 msgid "Clone"
 msgstr "Klonen"
+
+msgid "Cloned"
+msgstr "Geklont"
 
 msgid "Close"
 msgstr "Schließen"
