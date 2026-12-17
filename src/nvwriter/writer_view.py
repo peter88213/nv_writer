@@ -318,7 +318,7 @@ class WriterView(tk.Toplevel):
         """
         self._apply_changes()
         self._mdl.clone_section(self._scId)
-        self._statusBar.set_cloned()
+        self._statusBar.set_status_cloned()
 
     def _create_section(self, event=None):
         # Create a new section after the currently edited section.
@@ -366,7 +366,7 @@ class WriterView(tk.Toplevel):
 
     def _emphasis(self, event=None):
         if self._sectionEditor.emphasis():
-            self._statusBar.set_modified(True)
+            self._statusBar.set_status_modified(True)
         return 'break'
 
     def _focus_app_window(self, giveFocus):
@@ -513,7 +513,7 @@ class WriterView(tk.Toplevel):
 
     def _plain(self, event=None):
         if self._sectionEditor.plain():
-            self._statusBar.set_modified(True)
+            self._statusBar.set_status_modified(True)
         return 'break'
 
     def _reconfigure_screen(self):
@@ -540,14 +540,14 @@ class WriterView(tk.Toplevel):
         self._sectionEditor.configure_font((prefs['font_name'], fontSize,))
 
     def _reset_modified_flag(self, event=None):
-        self._statusBar.set_modified(False)
+        self._statusBar.set_status_modified(False)
         self._sectionEditor.edit_modified(False)
 
     def _save_project(self, event=None):
         self._sectionEditor.edit_modified(False)
         self._apply_changes()
         self._ctrl.save_project()
-        self._statusBar.set_saved()
+        self._statusBar.set_status_saved()
 
     def _set_wc_mode(self):
         if prefs['live_wordcount']:
@@ -632,7 +632,7 @@ class WriterView(tk.Toplevel):
 
     def _strong_emphasis(self, event=None):
         if self._sectionEditor.strong_emphasis():
-            self._statusBar.set_modified(True)
+            self._statusBar.set_status_modified(True)
         return 'break'
 
     def _to_lowercase(self, event=None):
@@ -665,7 +665,7 @@ class WriterView(tk.Toplevel):
 
     def _update_modified_flag(self, event=None):
         if self._sectionEditor.edit_modified():
-            self._statusBar.set_modified(True)
+            self._statusBar.set_status_modified(True)
             if not prefs['live_wordcount']:
                 self._freeze_wordcount()
         else:
