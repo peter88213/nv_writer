@@ -107,6 +107,10 @@ class StatusBar(tk.Frame):
             text=(f'{book} | {chapter} | {section}')
         )
 
+    def set_cloned(self):
+        self._modificationIndicator.configure(text=f"[{_('Cloned')}]")
+        self._lockModificationIndicator = True
+
     def set_font(self, fontSize):
         size = int(fontSize * 0.8)
         font = (prefs['font_name'], size)

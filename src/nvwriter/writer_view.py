@@ -318,6 +318,7 @@ class WriterView(tk.Toplevel):
         """
         self._apply_changes()
         self._mdl.clone_section(self._scId)
+        self._statusBar.set_cloned()
 
     def _create_section(self, event=None):
         # Create a new section after the currently edited section.
