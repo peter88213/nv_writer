@@ -29,7 +29,7 @@ from nvwriter.platform.platform_settings import KEYS
 from nvwriter.platform.platform_settings import PLATFORM
 from nvwriter.section_content_validator import SectionContentValidator
 from nvwriter.status_bar import StatusBar
-from nvwriter.text_mode_dialog import TextModeDialog
+from nvwriter.text_mode_dialogs import TextModeDialogs
 from nvwriter.writer_locale import _
 import tkinter as tk
 
@@ -135,8 +135,8 @@ class WriterView(tk.Toplevel):
         self._sectionEditor.pack(fill='both', expand=True)
 
         #--- Add a dialog bar to the editor window.
-        self._dialog = TextModeDialog(self._editorWindow)
-        self._dialog.set_font(fontSize)
+        self._dialogs = TextModeDialogs(self._editorWindow)
+        self._dialogs.set_font(fontSize)
 
         #--- Add a footer bar to the editor window.
         self._footerBar = FooterBar(self._editorWindow)
@@ -308,7 +308,7 @@ class WriterView(tk.Toplevel):
 
     def _confirm(self, message):
         if self._doAskForConfirmation:
-            return self._dialog.ask_yes_no_cancel(
+            return self._dialogs.ask_yes_no_cancel(
                 message=message, title=FEATURE, parent=self
             )
         else:
@@ -591,7 +591,7 @@ class WriterView(tk.Toplevel):
 
     def _split_section(self, event=None):
         # Split a section at the cursor position.
-        if not self._dialog.ask_yes_no(
+        if not self._dialogs.ask_yes_no(
             message=_('Move the text from the cursor position to the end into a new section?'),
             title=FEATURE,
             parent=self,

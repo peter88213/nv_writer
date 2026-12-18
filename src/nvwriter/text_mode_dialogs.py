@@ -11,7 +11,7 @@ import tkinter as tk
 from tkinter import messagebox
 
 
-class TextModeDialog(tk.Frame):
+class TextModeDialogs(tk.Frame):
 
     def __init__(self, parent, **kw):
 
