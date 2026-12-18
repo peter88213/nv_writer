@@ -139,7 +139,7 @@ class TextParser():
                 self._end_xml()
                 self._start_xml(self._span)
             else:
-                self._end_xml()
+                self._end_xml(tag=name)
             return
 
         if name.startswith(T_SPAN):
@@ -216,12 +216,18 @@ class TextParser():
             else:
                 break
 
-    def _end_xml(self):
+    def _end_xml(self, tag=None):
         if self._xmlStack:
             tag = self._xmlStack.pop()
             if self.debug:
                 print(f'* Closing {tag}')
             self._xmlList.append(f'</{tag}>')
+        elif tag is not None:
+            # format-closing tag comes after a paragraph ending;
+            # this can happen when selecting a paragraph with triple-click,
+            # and then assigning the format to the selection
+            if tag in self._transferStack:
+                self._transferStack.remove(tag)
 
     def _remove_redundant_tags(self, text):
         for name in EMPHASIZING_TAGS:
