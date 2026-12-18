@@ -7,7 +7,7 @@
 ### Version 5.12.1
 
 - Fixed a bug where assigning a format to a paragraph that is selected
-via tripe-click applies the formatting to the subsequent paragraphs as
+via triple-click applies the formatting to the subsequent paragraphs as
 well.
 
 API: 5.63
