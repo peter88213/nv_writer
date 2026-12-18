@@ -4,6 +4,15 @@
 
 ## Changelog
 
+### Version 5.12.2
+
+- Refactored the solution from version 5.12.1.
+
+API: 5.63
+
+Based on novelibre 5.69.0
+
+
 ### Version 5.12.1
 
 - Fixed a bug where assigning a format to a paragraph that is selected
