@@ -29,6 +29,7 @@ from nvwriter.platform.platform_settings import KEYS
 from nvwriter.platform.platform_settings import PLATFORM
 from nvwriter.section_content_validator import SectionContentValidator
 from nvwriter.status_bar import StatusBar
+from nvwriter.text_mode_dialog import TextModeDialog
 from nvwriter.writer_locale import _
 import tkinter as tk
 
@@ -133,6 +134,10 @@ class WriterView(tk.Toplevel):
         )
         self._sectionEditor.pack(fill='both', expand=True)
 
+        #--- Add a dialog bar to the editor window.
+        self._dialog = TextModeDialog(self._editorWindow)
+        self._dialog.set_font(fontSize)
+
         #--- Add a footer bar to the editor window.
         self._footerBar = FooterBar(self._editorWindow)
         self._footerBar.set_font(fontSize)
@@ -201,7 +206,7 @@ class WriterView(tk.Toplevel):
 
         #--- Configure the editor.
         self._set_wc_mode()
-        self._askForConfirmation = prefs['ask_for_confirmation']
+        self._doAskForConfirmation = prefs['ask_for_confirmation']
 
         #--- Provide validator, just for debugging.
         self._validator = SectionContentValidator()
@@ -302,8 +307,8 @@ class WriterView(tk.Toplevel):
         return 'break'
 
     def _confirm(self, message):
-        if self._askForConfirmation:
-            return self._ui.ask_yes_no_cancel(
+        if self._doAskForConfirmation:
+            return self._dialog.ask_yes_no_cancel(
                 message=message, title=FEATURE, parent=self
             )
         else:
@@ -338,7 +343,7 @@ class WriterView(tk.Toplevel):
             )
         # Go to the new section.
         self._load_next()
-        self._askForConfirmation = False
+        self._doAskForConfirmation = False
         return newId
 
     def _decrease_screen_size(self, event=False):
@@ -504,7 +509,7 @@ class WriterView(tk.Toplevel):
             "<<Modified>>",
             self._update_modified_flag
         )
-        self._askForConfirmation = prefs['ask_for_confirmation']
+        self._doAskForConfirmation = prefs['ask_for_confirmation']
         self._sectionEditor.focus()
 
     def _open_help(self, event=None):
@@ -586,7 +591,7 @@ class WriterView(tk.Toplevel):
 
     def _split_section(self, event=None):
         # Split a section at the cursor position.
-        if not self._ui.ask_yes_no(
+        if not self._dialog.ask_yes_no(
             message=_('Move the text from the cursor position to the end into a new section?'),
             title=FEATURE,
             parent=self,
@@ -628,7 +633,7 @@ class WriterView(tk.Toplevel):
 
             # Go to the new section.
             self._load_next()
-            self._askForConfirmation = False
+            self._doAskForConfirmation = False
 
     def _strong_emphasis(self, event=None):
         if self._sectionEditor.strong_emphasis():
